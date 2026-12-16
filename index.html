@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кофе и Точка — кофейня, где хочется задержаться</title>
+<meta name="description" content="Кофейня «Кофе и Точка» — локальная обжарка, уютная атмосфера и кофе, ради которого хочется выйти из дома.">
+<style>
+  /* ==================== БАЗА ==================== */
+  :root{
+    --cream:      #FBF6EF;
+    --cream-2:    #F3E9DC;
+    --brown:      #2E1F18;
+    --coffee:     #6F4E37;
+    --accent:     #C2703D;
+    --muted:      #8A7A6D;
+    --line:       rgba(62, 42, 33, .12);
+    --radius:     18px;
+    --max:        1140px;
+  }
+
+  *{ box-sizing: border-box; margin: 0; padding: 0; }
+
+  html{
+    scroll-behavior: smooth;   /* плавная прокрутка по якорям */
+    scroll-padding-top: 84px;  /* отступ под фиксированную шапку */
+  }
+
+  body{
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    background: var(--cream);
+    color: var(--brown);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3{
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  img, svg{ display: block; max-width: 100%; }
+  a{ color: inherit; }
+
+  .container{ width: 100%; max-width: var(--max); margin: 0 auto; }
+  .section{ padding: 88px 20px; }
+
+  .kicker{
+    font-size: 12px; font-weight: 700; letter-spacing: .22em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 10px;
+  }
+  .section h2{
+    font-size: clamp(26px, 4vw, 40px); line-height: 1.2;
+  }
+  .lead{ color: var(--muted); margin-top: 14px; max-width: 620px; }
+
+  /* ==================== ШАПКА / НАВИГАЦИЯ ==================== */
+  .site-header{
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(251, 246, 239, .9);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav{
+    max-width: var(--max); margin: 0 auto;
+    padding: 14px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+
+  .logo{
+    display: flex; align-items: center; gap: 10px;
+    font-family: Georgia, serif; font-size: 19px; font-weight: 700;
+    text-decoration: none; color: var(--brown); white-space: nowrap;
+  }
+  .logo svg{ width: 28px; height: 28px; }
+
+  .nav-list{
+    display: flex; gap: 28px; list-style: none;
+  }
+  .nav-list a{
+    position: relative; text-decoration: none;
+    font-size: 15px; padding: 6px 0; color: var(--brown);
+  }
+  .nav-list a::after{
+    content: ""; position: absolute; left: 0; bottom: 0;
+    width: 0; height: 2px; background: var(--accent);
+    transition: width .3s ease;
+  }
+  .nav-list a:hover::after,
+  .nav-list a:focus-visible::after{ width: 100%; }
+
+  .burger{
+    display: none; flex-direction: column; gap: 5px;
+    background: none; border: 0; cursor: pointer; padding: 8px;
+  }
+  .burger span{
+    display: block; width: 24px; height: 2px;
+    background: var(--brown); border-radius: 2px; transition: .3s;
+  }
+
+  /* ==================== HERO ==================== */
+  .hero{ padding: 64px 20px 92px; }
+
+  .hero-grid{
+    max-width: var(--max); margin: 0 auto;
+    display: grid; grid-template-columns: 1.05fr .95fr;
+    gap: 52px; align-items: center;
+  }
+
+  .hero h1{
+    font-size: clamp(32px, 5.2vw, 54px);
+    line-height: 1.12;
+  }
+  .hero p{
+    margin-top: 22px;
+    font-size: 17px; color: #5B4A40;
+  }
+
+  .hero-actions{
+    margin-top: 32px; display: flex; flex-wrap: wrap; gap: 14px;
+  }
+
+  .btn{
+    display: inline-block; padding: 14px 30px; border-radius: 999px;
+    text-decoration: none; font-size: 15px; font-weight: 600;
+    border: 1.5px solid transparent; cursor: pointer;
+    transition: transform .25s ease, background .25s ease, color .25s ease, border-color .25s ease;
+  }
+  .btn-primary{ background: var(--brown); color: var(--cream); }
+  .btn-primary:hover{ background: var(--accent); transform: translateY(-2px); }
+  .btn-ghost{ border-color: var(--line); color: var(--brown); }
+  .btn-ghost:hover{ border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+  .hero-media{ position: relative; }
+  .hero-media svg{ width: 100%; height: auto; }
+
+  .photo-badge{
+    position: absolute; left: 50%; bottom: -6px; transform: translateX(-50%);
+    background: rgba(251, 246, 239, .95);
+    border: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
+    padding: 7px 16px; border-radius: 999px; white-space: nowrap;
+    box-shadow: 0 8px 20px rgba(46, 31, 24, .07);
+  }
+
+  /* ==================== МЕНЮ ==================== */
+  .menu{ background: var(--cream-2); }
+
+  .menu-grid{
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 16px; margin-top: 40px;
+  }
+
+  .menu-item{
+    background: #FFFDFA; border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 22px 24px;
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 18px;
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .menu-item:hover{
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px rgba(46, 31, 24, .08);
+  }
+  .menu-item h3{ font-size: 19px; }
+  .menu-item p{ font-size: 14px; color: var(--muted); margin-top: 4px; }
+  .price{
+    font-family: Georgia, serif; font-size: 19px; color: var(--accent);
+    white-space: nowrap; padding-top: 2px;
+  }
+
+  /* ==================== О НАС ==================== */
+  .about-grid{
+    display: grid; grid-template-columns: .85fr 1.15fr;
+    gap: 56px; align-items: center;
+  }
+
+  .bean-art{
+    width: 100%; max-width: 320px; height: auto; margin: 0 auto;
+  }
+
+  .about-list{
+    list-style: none; margin-top: 26px;
+    display: grid; gap: 14px;
+  }
+  .about-list li{
+    position: relative; padding-left: 30px; font-size: 15.5px; color: #5B4A40;
+  }
+  .about-list li::before{
+    content: ""; position: absolute; left: 0; top: 9px;
+    width: 9px; height: 9px; border-radius: 50%;
+    background: var(--accent);
+  }
+
+  /* ==================== ГАЛЕРЕЯ ==================== */
+  .gallery{ background: var(--cream-2); }
+
+  .gallery-grid{
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 18px; margin-top: 40px;
+  }
+
+  .gallery-item{
+    position: relative; overflow: hidden;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius);
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, #EAD7C0, #D6B591);
+    transition: transform .35s ease;
+  }
+  .gallery-item:nth-child(2){ background: linear-gradient(135deg, #E7D3C4, #C79E81); }
+  .gallery-item:nth-child(3){ background: linear-gradient(135deg, #EFE0CC, #DCC09A); }
+  .gallery-item:nth-child(4){ background: linear-gradient(135deg, #E4D2C7, #C9A489); }
+
+  .gallery-item:hover{ transform: scale(1.015); }
+  .gallery-item svg{ width: 36%; max-width: 120px; height: auto; }
+
+  .gallery-item figcaption{
+    position: absolute; left: 0; right: 0; bottom: 0;
+    padding: 34px 18px 16px;
+    background: linear-gradient(to top, rgba(46, 31, 24, .78), transparent);
+    color: #FFF9F2; font-size: 14px; font-weight: 600;
+  }
+
+  /* ==================== КОНТАКТЫ ==================== */
+  .contact-grid{
+    display: grid; grid-template-columns: 1.1fr .9fr;
+    gap: 56px; align-items: start;
+  }
+
+  .field{ margin-bottom: 16px; }
+  .field label{
+    display: block; font-size: 14px; font-weight: 600; margin-bottom: 7px;
+  }
+  .field input,
+  .field textarea{
+    width: 100%; padding: 13px 16px;
+    font-family: inherit; font-size: 15px; color: var(--brown);
+    background: #FFFDFA;
+    border: 1.5px solid var(--line); border-radius: 12px;
+    transition: border-color .2s ease, box-shadow .2s ease;
+    resize: vertical;
+  }
+  .field input:focus,
+  .field textarea:focus{
+    outline: none; border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(194, 112, 61, .15);
+  }
+  .field input.invalid{
+    border-color: #C0392B; background: #FDF3F2;
+  }
+
+  .error-text{
+    display: none; margin-top: 7px;
+    font-size: 13px; color: #C0392B;
+  }
+  .success-text{
+    display: none; margin-top: 16px;
+    font-size: 14px; font-weight: 600; color: #2E7D4F;
+  }
+
+  .info-card{
+    background: var(--cream-2);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 28px;
+  }
+  .info-card h3{ font-size: 20px; margin-bottom: 18px; }
+
+  .info-row{
+    display: flex; gap: 12px; padding: 12px 0;
+    border-bottom: 1px dashed var(--line);
+    font-size: 15px;
+  }
+  .info-row:last-child{ border-bottom: 0; padding-bottom: 0; }
+  .info-row span:first-child{ flex: 0 0 26px; }
+  .info-row a{ color: var(--coffee); text-decoration: none; font-weight: 600; }
+  .info-row a:hover{ color: var(--accent); text-decoration: underline; }
+
+  /* ==================== ФУТЕР ==================== */
+  .site-footer{
+    background: var(--brown); color: #E9DDD0;
+    padding: 56px 20px 28px;
+  }
+  .footer-grid{
+    max-width: var(--max); margin: 0 auto;
+    display: grid; grid-template-columns: 1.3fr 1fr 1fr;
+    gap: 40px;
+  }
+
+  .footer-brand{
+    font-family: Georgia, serif; font-size: 21px;
+    color: #FFF9F2; margin-bottom: 10px;
+  }
+  .site-footer p{ font-size: 14px; color: #BDAA9B; max-width: 320px; }
+
+  .footer-title{
+    font-size: 12px; letter-spacing: .2em; text-transform: uppercase;
+    color: #9E897A; margin-bottom: 14px; font-weight: 700;
+  }
+  .site-footer a{ color: #E9DDD0; text-decoration: none; font-size: 15px; }
+  .site-footer a:hover{ color: #E2A276; }
+
+  .footer-contacts{ display: grid; gap: 10px; }
+
+  .socials{ display: flex; gap: 12px; margin-top: 6px; }
+  .socials a{
+    width: 44px; height: 44px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(255, 249, 242, .08);
+    border: 1px solid rgba(255, 249, 242, .12);
+    transition: background .25s ease, transform .25s ease;
+  }
+  .socials a:hover{
+    background: var(--accent); transform: translateY(-3px);
+  }
+  .socials svg{ width: 20px; height: 20px; fill: #FFF9F2; }
+
+  .copyright{
+    max-width: var(--max); margin: 40px auto 0;
+    padding-top: 22px;
+    border-top: 1px solid rgba(255, 249, 242, .12);
+    font-size: 13px; color: #9E897A; text-align: center;
+  }
+
+  /* ==================== АДАПТИВ ==================== */
+  @media (max-width: 940px){
+    .hero-grid,
+    .about-grid,
+    .contact-grid{ grid-template-columns: 1fr; gap: 40px; }
+    .hero{ padding-top: 44px; }
+    .hero-media{ max-width: 420px; margin: 0 auto; }
+    .footer-grid{ grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 760px){
+    .burger{ display: flex; }
+
+    .nav-list{
+      display: none;
+      position: absolute; top: 100%; left: 0; right: 0;
+      flex-direction: column; gap: 0;
+      background: rgba(251, 246, 239, .99);
+      border-bottom: 1px solid var(--line);
+      padding: 6px 20px 14px;
+      box-shadow: 0 18px 30px rgba(46, 31, 24, .08);
+    }
+    .nav-list.open{ display: flex; }
+    .nav-list li{ border-bottom: 1px solid var(--line); }
+    .nav-list li:last-child{ border-bottom: 0; }
+    .nav-list a{ display: block; padding: 15px 0; font-size: 16px; }
+    .nav-list a::after{ display: none; }
+
+    .section{ padding: 64px 20px; }
+    .menu-grid{ grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 560px){
+    .gallery-grid{ gap: 12px; }
+    .gallery-item figcaption{ font-size: 12px; padding: 26px 12px 12px; }
+    .footer-grid{ grid-template-columns: 1fr; gap: 32px; }
+    .photo-badge{ font-size: 10px; padding: 6px 12px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior: auto; }
+    *{ transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== ШАПКА ==================== -->
+<header class="site-header">
+  <nav class="nav" aria-label="Основная навигация">
+    <a href="#home" class="logo">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <ellipse cx="16" cy="16" rx="8.5" ry="12.5" transform="rotate(35 16 16)" fill="#6F4E37"/>
+        <path d="M10.5 24.5C14 21 18 11 21.5 7.5" stroke="#FBF6EF" stroke-width="2"
+              stroke-linecap="round" fill="none"/>
+      </svg>
+      Кофе и Точка
+    </a>
+
+    <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="navList">
+      <span></span><span></span><span></span>
+    </button>
+
+    <ul class="nav-list" id="navList">
+      <li><a href="#home">Главная</a></li>
+      <li><a href="#menu">Меню</a></li>
+      <li><a href="#about">О нас</a></li>
+      <li><a href="#contacts">Контакты</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- ==================== HERO ==================== -->
+<section class="hero" id="home">
+  <div class="hero-grid">
+    <div>
+      <p class="kicker">Локальная обжарка · с 2019 года</p>
+      <h1>Кофе, ради которого хочется выйти из дома</h1>
+
+      <p>
+        «Кофе и Точка» — это не про скорость, а про паузу. Мы обжариваем зерно
+        маленькими партиями прямо в зале: по пятницам в 11:00 слышно, как трещит
+        первая волна, и весь квартал пахнет Эфиопией. Наш бариста сам собирает
+        купажи и обязательно спросит, любите ли вы кислотность — а потом предложит
+        попробовать обжарку, которой нет в меню. У нас нет телевизора и громкой
+        музыки, зато есть книги, розетки у каждого стола и хозяйка-кошка по имени
+        Точка. Заходите на пять минут — и оставайтесь на час.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#menu" class="btn btn-primary">Смотреть меню</a>
+        <a href="#contacts" class="btn btn-ghost">Как нас найти</a>
+      </div>
+    </div>
+
+    <!-- ОРИГИНАЛЬНОЕ ФОТО (авторская иллюстрация) -->
+    <figure class="hero-media">
+      <img src="coffe.webp" 
+           alt="Чашка свежего кофе в кофейне «Кофе и Точка»" 
+           style="width:100%; height:auto; border-radius: var(--radius);">
+      <figcaption class="photo-badge">Оригинальное фото · авторская съёмка</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ==================== МЕНЮ ==================== -->
+
+<!-- ==================== МЕНЮ ==================== -->
+<section class="section menu" id="menu">
+  <div class="container">
+    <p class="kicker">Что мы варим</p>
+    <h2>Меню, которое меняется вместе с сезоном</h2>
+    <p class="lead">
+      Базовые позиции есть всегда, а вот фильтр и сезонные напитки мы обновляем
+      каждые две недели — вслед за свежей обжаркой.
+    </p>
+
+    <div class="menu-grid">
+      <article class="menu-item">
+        <div>
+          <h3>Эспрессо</h3>
+          <p>Плотный, с ноткой горького шоколада и вишнёвой косточки</p>
+        </div>
+        <div class="price">120 ₽</div>
+      </article>
+
+      <article class="menu-item">
+        <div>
+          <h3>Флэт-уайт</h3>
+          <p>Двойной эспрессо и микропенка — для тех, кто любит покрепче</p>
+        </div>
+        <div class="price">190 ₽</div>
+      </article>
+
+      <article class="menu-item">
+        <div>
+          <h3>Капучино</h3>
+          <p>Бархатная молочная пена и рисунок, который бариста рисует от руки</p>
+        </div>
+        <div class="price">180 ₽</div>
+      </article>
+
+      <article class="menu-item">
+        <div>
+          <h3>Фильтр V60</h3>
+          <p>Моносорт Эфиопия, заварка вручную, подаём с карточкой обжарки</p>
+        </div>
+        <div class="price">220 ₽</div>
+      </article>
+
+      <article class="menu-item">
+        <div>
+          <h3>Раф на кокосовом</h3>
+          <p>Нежный, без лактозы, с щепоткой кардамона</p>
+        </div>
+        <div class="price">230 ₽</div>
+      </article>
+
+      <article class="menu-item">
+        <div>
+          <h3>Какао с маршмеллоу</h3>
+          <p>Бельгийский шоколад и домашний зефир — фаворит у гостей с детьми</p>
+        </div>
+        <div class="price">200 ₽</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== О НАС ==================== -->
+<section class="section" id="about">
+  <div class="container about-grid">
+    <!-- Адаптивная SVG-графика: кофейное зерно -->
+    <svg class="bean-art" viewBox="0 0 320 320" role="img" aria-label="Кофейное зерно">
+      <defs>
+        <linearGradient id="beanGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#8B5E3C"/>
+          <stop offset="1" stop-color="#3A2418"/>
+        </linearGradient>
+      </defs>
+      <circle cx="160" cy="160" r="150" fill="#F3E9DC"/>
+      <circle cx="160" cy="160" r="150" fill="none" stroke="#E3CDB4" stroke-width="2"/>
+      <ellipse cx="160" cy="160" rx="74" ry="100" transform="rotate(35 160 160)" fill="url(#beanGrad)"/>
+      <path d="M120 232C150 200 178 118 200 88" fill="none" stroke="#FBF6EF"
+            stroke-width="7" stroke-linecap="round" opacity=".9"/>
+    </svg>
+
+    <div>
+      <p class="kicker">О нас</p>
+      <h2>Маленькая кофейня с собственной обжаркой</h2>
+      <p class="lead">
+        Мы открылись в 2019 году на месте старой булочной и с тех пор обжариваем
+        зерно сами — по 6 килограммов за раз, чтобы каждая партия успевала раскрыться.
+        Здесь работают четыре человека, и каждый из них умеет и обжарить, и заварить,
+        и рассказать, откуда приехало зерно.
+      </p>
+
+      <ul class="about-list">
+        <li>Свежая обжарка каждую пятницу прямо в зале</li>
+        <li>Зерно от небольших ферм: Эфиопия, Колумбия, Кения</li>
+        <li>Молоко от локальной фермы в 40 км от города</li>
+        <li>Своя выпечка: круассаны и печенье печём утром</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== ГАЛЕРЕЯ ==================== -->
+<section class="section gallery" id="gallery">
+  <div class="container">
+    <p class="kicker">Галерея</p>
+    <h2>Как это выглядит вживую</h2>
+    <p class="lead">Четыре кадра из нашей повседневной жизни.</p>
+
+    <div class="gallery-grid">
+      <figure class="gallery-item">
+        <svg viewBox="0 0 100 100" role="img" aria-label="Круассан">
+          <path d="M50 24c-17 0-31 13-33 31-1 8 4 12 10 10 6-2 11-8 23-8s17 6 23 8c6 2 11-2 10-10C81 37 67 24 50 24z"
+                fill="#8B5E3C"/>
+          <path d="M50 30v42" stroke="#F3E9DC" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+        </svg>
+        <figcaption>Свежий круассан · каждое утро</figcaption>
+      </figure>
+
+      <figure class="gallery-item">
+        <svg viewBox="0 0 100 100" role="img" aria-label="Бариста за работой">
+          <path d="M24 40h44v22a22 22 0 0 1-22 22H46a22 22 0 0 1-22-22z" fill="#4A2E1E"/>
+          <path d="M68 46h6a12 12 0 0 1 0 24h-6" fill="none" stroke="#4A2E1E" stroke-width="6"/>
+          <path d="M38 32c-5-6 5-10 0-16M52 32c-5-6 5-10 0-16" stroke="#4A2E1E"
+                stroke-width="4" stroke-linecap="round" fill="none" opacity=".55"/>
+        </svg>
+        <figcaption>Бариста за работой</figcaption>
+      </figure>
+
+      <figure class="gallery-item">
+        <svg viewBox="0 0 100 100" role="img" aria-label="Кофейные зёрна">
+          <ellipse cx="38" cy="52" rx="17" ry="25" transform="rotate(-25 38 52)" fill="#4A2E1E"/>
+          <ellipse cx="66" cy="58" rx="14" ry="21" transform="rotate(30 66 58)" fill="#6F4E37"/>
+          <g stroke="#F3E9DC" stroke-width="3" stroke-linecap="round" fill="none" opacity=".7">
+            <path d="M30 70c6-8 10-20 12-30"/>
+            <path d="M72 72c-4-7-7-17-7-25"/>
+          </g>
+        </svg>
+        <figcaption>Зерно собственной обжарки</figcaption>
+      </figure>
+
+      <figure class="gallery-item">
+        <svg viewBox="0 0 100 100" role="img" aria-label="Латте-арт">
+          <circle cx="50" cy="50" r="34" fill="#4A2E1E"/>
+          <path d="M50 22c-13 0-21 11-21 23 0 15 11 31 21 31s21-16 21-31c0-12-8-23-21-23z"
+                fill="#EAD5BC"/>
+          <path d="M50 30v40" stroke="#C2703D" stroke-width="2.5" stroke-linecap="round" opacity=".6"/>
+        </svg>
+        <figcaption>Латте-арт от нашего бариста</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== КОНТАКТЫ ==================== -->
+<section class="section" id="contacts">
+  <div class="container">
+    <p class="kicker">Контакты</p>
+    <h2>Напишите нам</h2>
+    <p class="lead">
+      Вопрос по брони столика, заказ зерна или предложение о сотрудничестве —
+      оставьте сообщение, и мы ответим в течение дня.
+    </p>
+
+    <div class="contact-grid" style="margin-top:44px;">
+
+      <!-- ФОРМА -->
+      <form id="contactForm" novalidate>
+        <div class="field">
+          <label for="name">Имя</label>
+          <input type="text" id="name" name="name" placeholder="Как к вам обращаться" required>
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required>
+          <p class="error-text" id="emailError">
+            Пожалуйста, укажите корректный email — в нём должен быть символ «@».
+          </p>
+        </div>
+
+        <div class="field">
+          <label for="message">Сообщение</label>
+          <textarea id="message" name="message" rows="5"
+                    placeholder="Расскажите, чем мы можем помочь" required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Отправить</button>
+        <p class="success-text" id="formSuccess">
+          Спасибо! Сообщение отправлено — мы свяжемся с вами в течение дня.
+        </p>
+      </form>
+
+      <!-- ИНФО -->
+      <aside class="info-card">
+        <h3>Где нас найти</h3>
+
+        <div class="info-row">
+          <span>📍</span>
+          <span>г. Спб, ул. Пр Ветеранов, 14, вход со двора</span>
+        </div>
+        <div class="info-row">
+          <span>📞</span>
+          <span><a href="tel:+79991234567">+7 (999) 123-45-67</a></span>
+        </div>
+        <div class="info-row">
+          <span>✉️</span>
+          <span><a href="mailto:example@mail.ru">example@mail.ru</a></span>
+        </div>
+        <div class="info-row">
+          <span>🕘</span>
+          <span>Пн–Пт 8:00–21:00 · Сб–Вс 9:00–22:00</span>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== ФУТЕР ==================== -->
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">Кофе и Точка</div>
+      <p>
+        Кофейня с собственной обжаркой и очень тихим характером.
+        Заходите — мы уже поставили чашку.
+      </p>
+    </div>
+
+    <div>
+      <div class="footer-title">Контакты</div>
+      <div class="footer-contacts">
+        <a href="tel:+79991234567">+7 (999) 123-45-67</a>
+        <a href="mailto:example@mail.ru">example@mail.ru</a>
+        <span style="font-size:15px;">ул. Пр Ветеранов, 14</span>
+      </div>
+    </div>
+
+    <div>
+      <div class="footer-title">Мы в сети</div>
+      <div class="socials">
+        <a href="https://t.me/" target="_blank" rel="noopener" aria-label="Telegram">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21.9 4.3 18.6 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.2-8.3c.4-.4-.1-.6-.6-.2L6.6 12.6l-4.9-1.5c-1.1-.3-1.1-1 .2-1.5l19-7.3c.9-.3 1.7.2 1 2z"/>
+          </svg>
+        </a>
+        <a href="https://vk.com/" target="_blank" rel="noopener" aria-label="ВКонтакте">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12.8 17.4c-5.7 0-9-3.9-9.1-10.4h2.9c.1 4.8 2.2 6.8 3.9 7.2V7h2.7v4.1c1.7-.2 3.4-2.1 4-4.1h2.7c-.5 2.5-2.4 4.4-3.7 5.2 1.3.6 3.5 2.3 4.3 5.2h-3c-.6-1.9-2.2-3.4-4.3-3.6v3.6z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="copyright">© 2026 «Кофе и Точка». Все права защищены.</div>
+</footer>
+
+<!-- ==================== СКРИПТЫ ==================== -->
+<script>
+  /* ---------- Мобильное меню ---------- */
+  const burger   = document.getElementById('burger');
+  const navList  = document.getElementById('navList');
+
+  burger.addEventListener('click', () => {
+    const opened = navList.classList.toggle('open');
+    burger.setAttribute('aria-expanded', opened ? 'true' : 'false');
+    burger.setAttribute('aria-label', opened ? 'Закрыть меню' : 'Открыть меню');
+  });
+
+  /* Закрываем меню после клика по пункту (плавная прокрутка — средствами CSS) */
+  navList.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      navList.classList.remove('open');
+      burger.setAttribute('aria-expanded', 'false');
+      burger.setAttribute('aria-label', 'Открыть меню');
+    });
+  });
+
+  /* ---------- Валидация формы ---------- */
+  const form        = document.getElementById('contactForm');
+  const emailInput  = document.getElementById('email');
+  const emailError  = document.getElementById('emailError');
+  const formSuccess = document.getElementById('formSuccess');
+
+  function isValidEmail(value){
+    // Основное требование — наличие символа «@»,
+    // плюс простая проверка на «мусор» до и после него.
+    const at = value.indexOf('@');
+    return at > 0 && at < value.length - 1 && value.indexOf('@', at + 1) === -1;
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const emailValue = emailInput.value.trim();
+
+    if (!isValidEmail(emailValue)) {
+      emailError.style.display = 'block';
+      emailInput.classList.add('invalid');
+      emailInput.focus();
+      formSuccess.style.display = 'none';
+      return;
+    }
+
+    emailError.style.display = 'none';
+    emailInput.classList.remove('invalid');
+    formSuccess.style.display = 'block';
+    form.reset();
+
+    setTimeout(() => { formSuccess.style.display = 'none'; }, 6000);
+  });
+
+  /* Убираем ошибку по мере ввода */
+  emailInput.addEventListener('input', () => {
+    if (isValidEmail(emailInput.value.trim())) {
+      emailError.style.display = 'none';
+      emailInput.classList.remove('invalid');
+    }
+  });
+</script>
+
+</body>
+</html>
